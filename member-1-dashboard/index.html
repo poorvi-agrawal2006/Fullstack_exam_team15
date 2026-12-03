@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Mode Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/focus-icon.svg" alt="Focus Mode Logo" class="brand-icon" />
+        <div>
+          <h1>Focus Mode Dashboard</h1>
+          <p class="subtitle">Voluntary focus sessions paired with your local desktop companion</p>
+        </div>
+      </div>
+      <div id="userControls" class="user-controls hidden">
+        <span id="welcomeText" class="welcome-badge">Welcome</span>
+        <button id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
+      </div>
+    </header>
+
+    <!-- Login Section -->
+    <section id="loginSection" class="card login-card">
+      <h2>Sign In</h2>
+      <p class="muted">Sign in to pair your desktop companion and manage focus sessions.</p>
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="usernameInput">Username</label>
+          <input type="text" id="usernameInput" placeholder="e.g. demo" required />
+        </div>
+        <div class="form-group">
+          <label for="passwordInput">Password</label>
+          <input type="password" id="passwordInput" placeholder="Enter password" required />
+        </div>
+        <div class="login-actions">
+          <button type="submit" class="btn btn-primary">Sign In</button>
+          <button type="button" id="demoFillBtn" class="btn btn-outline">Use Demo Account</button>
+        </div>
+        <p id="loginError" class="error-text hidden"></p>
+      </form>
+    </section>
+
+    <!-- Main Dashboard -->
+    <main id="dashboardSection" class="dashboard-grid hidden">
+      <!-- Device Pairing & Status -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Desktop Companion</h2>
+          <span id="deviceStatusBadge" class="status-pill status-offline">Not Paired</span>
+        </div>
+        <p id="deviceDetails" class="muted">
+          Pair your local Windows desktop companion to enable focus sessions.
+        </p>
+
+        <div id="pairingControls" class="pairing-box">
+          <button id="generateCodeBtn" class="btn btn-primary">Generate Pairing Code</button>
+          <div id="pairingCodeDisplay" class="pairing-code-box hidden">
+            <span class="muted">Enter this code in the Desktop Companion:</span>
+            <strong id="pairingCodeValue" class="pairing-code">------</strong>
+          </div>
+        </div>
+
+        <div id="pairedControls" class="pairing-box hidden">
+          <button id="unpairBtn" class="btn btn-outline btn-sm">Unpair Device</button>
+        </div>
+      </section>
+
+      <!-- Focus Session Control & Countdown -->
+      <section class="card session-card">
+        <div class="card-header">
+          <h2>Focus Session</h2>
+          <span id="sessionStatusBadge" class="status-pill status-idle">Idle</span>
+        </div>
+
+        <div class="timer-display">
+          <div id="countdownTimer" class="countdown">00:00</div>
+          <div id="timerSubtext" class="muted">Select a duration and start when ready</div>
+        </div>
+
+        <div class="duration-selector">
+          <span class="label">Duration:</span>
+          <div class="duration-buttons" id="durationButtons">
+            <button type="button" class="btn btn-chip" data-minutes="1">1 min (Demo)</button>
+            <button type="button" class="btn btn-chip" data-minutes="5">5 min</button>
+            <button type="button" class="btn btn-chip active" data-minutes="25">25 min</button>
+            <button type="button" class="btn btn-chip" data-minutes="45">45 min</button>
+          </div>
+        </div>
+
+        <div class="session-actions">
+          <button id="startSessionBtn" class="btn btn-primary" disabled>Start Focus Session</button>
+          <button id="stopSessionBtn" class="btn btn-danger" disabled>Stop Focus Session</button>
+        </div>
+        <p id="sessionNotice" class="notice-text hidden"></p>
+      </section>
+
+      <!-- Focus Policy & Covered Apps -->
+      <section class="card full-width">
+        <div class="card-header">
+          <h2>Focus Policy &amp; Covered Apps</h2>
+          <span class="muted small">Consent-based actions applied during active sessions</span>
+        </div>
+        <div id="policyList" class="policy-grid">
+          <!-- Populated dynamically -->
+        </div>
+        <div class="safety-note">
+          <strong>Always Accessible:</strong> Your web browser, Desktop Companion (with local Stop control),
+          and essential Windows system features remain accessible at all times.
+        </div>
+      </section>
+
+      <!-- Session History -->
+      <section class="card full-width">
+        <div class="card-header">
+          <h2>Session History</h2>
+          <button id="refreshHistoryBtn" class="btn btn-outline btn-sm">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Duration</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr>
+                <td colspan="4" class="muted center">No focus sessions recorded yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
