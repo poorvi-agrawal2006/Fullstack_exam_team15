@@ -1,0 +1,12 @@
+{
+  "name": "focus-mode-desktop-agent",
+  "version": "1.0.0",
+  "description": "Local Windows desktop companion for Focus Mode Dashboard",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron": "^35.1.5"
+  }
+}

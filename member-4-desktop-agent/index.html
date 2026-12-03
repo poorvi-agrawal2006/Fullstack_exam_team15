@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Mode Companion (Windows)</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f6f9;
+      color: #1e293b;
+      margin: 0;
+      padding: 18px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 1.15rem;
+      margin: 0 0 4px 0;
+    }
+    h2 {
+      font-size: 1rem;
+      margin: 0;
+    }
+    .muted {
+      color: #64748b;
+      font-size: 0.85rem;
+    }
+    .pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .pill-ok { background: #dcfce7; color: #166534; }
+    .pill-warn { background: #fef3c7; color: #92400e; }
+    .pill-off { background: #f1f5f9; color: #475569; }
+    .pill-active { background: #dbeafe; color: #1e40af; }
+    .field {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    input {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.9rem;
+    }
+    .btn {
+      margin-top: 12px;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid #cbd5e1; color: #1e293b; }
+    .timer {
+      font-size: 2.3rem;
+      font-weight: 700;
+      text-align: center;
+      margin: 12px 0 4px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .reminder {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+    .error {
+      color: #dc2626;
+      font-size: 0.82rem;
+      margin-top: 8px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div>
+        <h1>Focus Mode Companion</h1>
+        <div class="muted">Visible Windows Desktop Agent</div>
+      </div>
+      <span id="connBadge" class="pill pill-off">Not Paired</span>
+    </div>
+    <div id="connDetails" class="muted">Enter the pairing code shown in the browser dashboard.</div>
+  </div>
+
+  <!-- Explicit Pairing Section -->
+  <div id="pairCard" class="card">
+    <h2>Pair with Dashboard</h2>
+    <div class="field">
+      <label for="backendUrlInput">Backend URL</label>
+      <input id="backendUrlInput" type="text" value="http://localhost:3000" />
+    </div>
+    <div class="field">
+      <label for="deviceNameInput">Device Name</label>
+      <input id="deviceNameInput" type="text" placeholder="Windows Desktop" />
+    </div>
+    <div class="field">
+      <label for="pairingCodeInput">6-Digit Pairing Code</label>
+      <input id="pairingCodeInput" type="text" placeholder="e.g. 482910" maxlength="12" />
+    </div>
+    <button id="pairBtn" class="btn btn-primary">Pair Device</button>
+    <div id="pairError" class="error hidden"></div>
+  </div>
+
+  <!-- Active Session & Local Stop Control -->
+  <div id="sessionCard" class="card hidden">
+    <div class="header">
+      <h2>Focus Session Status</h2>
+      <span id="sessionBadge" class="pill pill-off">Idle</span>
+    </div>
+    <div id="timerDisplay" class="timer">00:00</div>
+    <div id="sessionSub" class="muted" style="text-align: center;">Waiting for a session from the dashboard</div>
+    <div id="reminderBox" class="reminder">Ready.</div>
+
+    <button id="localStopBtn" class="btn btn-danger" disabled>Stop Focus Session Locally</button>
+    <button id="unpairBtn" class="btn btn-outline">Unpair Companion</button>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
