@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "policyName": "Show Focus Reminders",
+    "description": "Display a visible focus banner and gentle periodic reminders in the Desktop Companion.",
+    "enabled": true,
+    "coveredApps": ["Focus Companion Reminder Window"]
+  },
+  {
+    "id": 2,
+    "policyName": "Minimize Supported Distractions",
+    "description": "Safely minimize supported distracting Windows apps (Notepad, Calculator, Paint, Discord, Spotify, Steam) on session start.",
+    "enabled": true,
+    "coveredApps": ["Notepad", "Calculator", "Paint", "Discord", "Spotify", "Steam"]
+  },
+  {
+    "id": 3,
+    "policyName": "Restore Normal Operation",
+    "description": "Automatically restore minimized apps and clear restrictions when stopped manually or when the timer expires.",
+    "enabled": true,
+    "coveredApps": ["Web Browser", "Desktop Companion", "Windows OS Essentials (Always Kept Open)"]
+  }
+]
