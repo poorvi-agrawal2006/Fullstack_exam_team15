@@ -1,21 +1,21 @@
 :root {
-  --bg: #f4f6f9;
+  --bg: #f4f0ff;
   --surface: #ffffff;
-  --text: #1e293b;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --danger: #dc2626;
-  --danger-hover: #b91c1c;
-  --success-bg: #dcfce7;
-  --success-text: #166534;
-  --warn-bg: #fef3c7;
-  --warn-text: #92400e;
-  --offline-bg: #f1f5f9;
-  --offline-text: #475569;
-  --active-bg: #dbeafe;
-  --active-text: #1e40af;
+  --text: #30264a;
+  --muted: #817696;
+  --border: #e5dcf5;
+  --primary: #7956c8;
+  --primary-hover: #6241aa;
+  --danger: #dc626f;
+  --danger-hover: #c44857;
+  --success-bg: #e5f5eb;
+  --success-text: #34734b;
+  --warn-bg: #fff3dc;
+  --warn-text: #9a6a22;
+  --offline-bg: #f0edf5;
+  --offline-text: #716780;
+  --active-bg: #eee6ff;
+  --active-text: #6944ad;
 }
 
 * {
